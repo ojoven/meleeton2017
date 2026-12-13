@@ -15,5 +15,6 @@ rsync -avz --delete \
   --include='/js/' \
   --include='/js/app.min.js' \
   --include='/vendor/***' \
+  --include='/video/***' \
   --exclude='*' \
   ./ "${DEPLOY_TARGET:-secondary:/var/www/html/Meleeton2017/}"
