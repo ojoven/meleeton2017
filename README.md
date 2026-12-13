@@ -67,8 +67,8 @@ The script sends only the static files that the page uses (`index.html`, `.htacc
 - Server: `secondary` (51.38.49.66), the same server as the other themelee.org subdomains. The script uses the SSH host alias `secondary`.
 - Folder: `/var/www/html/Meleeton2017`
 - Apache: `/etc/apache2/sites-available/Meleeton2017.conf`
-- DNS: themelee.org is at DonDominio. `meleeton2017` needs an A record to `51.38.49.66`.
-- HTTPS: when the DNS record resolves, run `sudo certbot --apache -d meleeton2017.themelee.org` on the server. It creates the certificate and the redirect from HTTP to HTTPS.
+- DNS: themelee.org is at DonDominio. A wildcard A record, `*.themelee.org`, points to `51.38.49.66`.
+- HTTPS: a Let's Encrypt certificate, made with `sudo certbot --apache -d meleeton2017.themelee.org`. Certbot also added the redirect from HTTP to HTTPS (`Meleeton2017-le-ssl.conf`) and renews the certificate automatically.
 
 To publish somewhere else, set `DEPLOY_TARGET`, for example `DEPLOY_TARGET=user@host:/var/www/meleeton/ ./deploy.sh`.
 
